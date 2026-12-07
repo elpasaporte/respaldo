@@ -1,0 +1,15 @@
+/respaldo
+/dist/
+*.test
+*.out
+coverage.*
+.DS_Store
+/.idea
+/.vscode
+
+# Recovery kits and keys are as sensitive as the key itself: never commit one.
+*.pdf
+*.gpg
+*.asc
+*.key
+scanned.txt

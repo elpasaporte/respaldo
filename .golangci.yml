@@ -1,0 +1,44 @@
+---
+version: "2"
+linters:
+  default: all
+  disable:
+    # Deprecated names: with `default: all` the old linter runs beside its
+    # replacement and reports everything twice.
+    - exhaustruct
+    - gomodguard
+    - wsl
+    - depguard # needs a curated allowlist; turn it on when one exists
+    - gomodguard_v2 # same reason as depguard
+    - noinlineerr # `if err := f(); err != nil` keeps err scoped to its check, as Go style does
+    - varnamelen # short receiver and loop names are idiomatic Go
+    - wsl_v5 # whitespace rules produce more churn than signal
+  settings:
+    exhaustruct_v5:
+      # Library option structs are meant to be filled in part.
+      ignore-patterns:
+        - ^github\.com/urfave/cli/v3\..+$
+        - ^github\.com/ProtonMail/go-crypto/openpgp/packet\.Config$
+        - ^codeberg\.org/go-pdf/fpdf\.ImageOptions$
+    mnd:
+      # Page coordinates, font sizes and colours are the drawing itself;
+      # naming each one would not make the layout easier to read.
+      ignored-files:
+        - internal/infra/pdf/pdf\.go$
+    revive:
+      rules:
+        - name: exported
+          arguments: ["checkPrivateReceivers", "disableStutteringCheck"]
+        - name: package-comments
+        - name: var-naming
+    wrapcheck:
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+        - .Wrap(
+        - .Wrapf(
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
