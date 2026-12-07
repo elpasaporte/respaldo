@@ -23,5 +23,13 @@ update:
     go get -u ./...
     go mod tidy
 
+# check the release config
+release-check:
+    goreleaser check
+
+# build a release locally into ./dist without publishing
+snapshot:
+    goreleaser release --snapshot --clean
+
 # everything CI runs
-ci: lint test tidy build
+ci: lint test tidy build release-check

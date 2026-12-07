@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/respaldo
+    binary: respaldo
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+release:
+  github:
+    owner: elpasaporte
+    name: respaldo
+
+checksum:
+  name_template: checksums.txt
+
+# An SPDX SBOM for each archive, made by syft; it is listed in checksums.txt.
+sboms:
+  - artifacts: archive
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^chore"
+      - "^ci"
+      - "^docs"
+      - "^test"
+
+# A cask, not a formula: goreleaser deprecated `brews` in v2.10, and casks of
+# command-line binaries install on macOS and Linux alike.
+homebrew_casks:
+  - name: respaldo
+    binaries: [respaldo]
+    # A pre-release tag (v1.2.0-rc.1) publishes on GitHub but leaves the cask alone.
+    skip_upload: auto
+    repository:
+      owner: elpasaporte
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    commit_msg_template: "feat(respaldo): release {{ .Tag }}"
+    homepage: https://github.com/elpasaporte/respaldo
+    description: Make a printable recovery kit for the GPG key of a gopass store
+    license: MIT
+    # No `dependencies`: goreleaser prints that list in a shape `brew style`
+    # refuses, and it would fail the tap's CI. Restoring a kit needs no gpg.
+    caveats: respaldo runs the gpg on your PATH to make a kit; restoring one needs nothing else.
+    hooks:
+      post:
+        # The binary is not notarized; let it run without Gatekeeper's prompt.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/respaldo"]
+          end
