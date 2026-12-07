@@ -1,5 +1,7 @@
 # respaldo
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 *Respaldo* is Spanish for "backup": respaldo makes a printable recovery kit for the GPG key of a [gopass](https://github.com/gopasspw/gopass) password store.
 
 It is part of [elpasaporte](https://github.com/elpasaporte), a family of tools that bring a gopass store to every device, beside [passwords-droid](https://github.com/elpasaporte/passwords-droid) (the Android client) and [puente](https://github.com/elpasaporte/puente) (the browser extension).
