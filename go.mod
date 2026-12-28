@@ -8,7 +8,7 @@ require (
 	github.com/boombuler/barcode v1.2.0
 	github.com/carlmjohnson/versioninfo v0.22.5
 	github.com/makiuchi-d/gozxing v0.1.1
-	github.com/urfave/cli/v3 v3.16.0
+	github.com/urfave/cli/v3 v3.17.1
 )
 
 require (
